@@ -38,15 +38,15 @@ class MainActivity : ComponentActivity() {
             if (uri != null) {
                 val source = selectedAudioUri
                 if (source == null) {
-                    showMessage("Select an MP3 file first")
+                    showMessage("Select an MP3 file ")
                 } else {
-                    statusText.text = "Converting audio..."
+                    statusText.text = "Converting"
                     Thread {
                         try {
                             convertToWav(source, uri)
                             runOnUiThread {
-                                statusText.text = "Conversion complete!"
-                                showMessage("WAV saved successfully")
+                                statusText.text = "Conversion complete"
+                                showMessage("WAV saved")
                             }
                         } catch (e: Exception) {
                             runOnUiThread {
@@ -73,7 +73,7 @@ class MainActivity : ComponentActivity() {
         }
 
         statusText = TextView(this).apply {
-            text = "Choose an MP3 file to convert it to WAV."
+            text = "Choose an MP3 to extract it."
             textSize = 16f
             setPadding(0, 30, 0, 30)
         }
@@ -126,7 +126,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            if (audioTrack < 0) throw IOException("No audio track found")
+            if (audioTrack < 0) throw IOException("No audio found")
 
             extractor.selectTrack(audioTrack)
             val inputFormat = extractor.getTrackFormat(audioTrack)
@@ -246,6 +246,6 @@ class MainActivity : ComponentActivity() {
             stream.write(header.array())
             stream.write(audioData)
             stream.flush()
-        } ?: throw IOException("Unable to create output file")
+        } ?: throw IOException("Unable to create file")
     }
 }
