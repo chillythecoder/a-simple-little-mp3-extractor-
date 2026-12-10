@@ -1,4 +1,4 @@
-package com.chilly.mp3extractor
+package chilly.mp3extractor.app
 
 import android.app.Activity
 import android.os.Bundle
